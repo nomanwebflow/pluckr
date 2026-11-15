@@ -39,7 +39,7 @@ export const article: Article = {
       blocks: [
         {
           type: "p",
-          html: "The zipped web page method saves every image from a Google Doc for free, with nothing to install. Google Docs exports the document as an HTML file and puts the pictures in an images folder inside a ZIP. The files get generic names such as image1.png, and the folder sits next to an HTML file.",
+          html: "The zipped web page method saves every image from a Google Doc for free, with nothing to install. Google Docs exports the document as an HTML file and puts the pictures in an images folder inside a ZIP. The files get generic names such as image1.png, and the folder sits next to an HTML file. The numbers do not always follow the Doc, so see <a href=\"/guides/download-google-docs-images-in-order\">how to download Google Docs images in document order</a>.",
         },
         {
           type: "ol",
@@ -176,7 +176,7 @@ export const article: Article = {
     },
     {
       q: "Why are my downloaded images called image1, image2?",
-      a: "Docs uses generic names when it exports a document. Pluckr lets you rename each image before you download it.",
+      a: "Docs uses generic names when it exports a document, and the numbers do not always follow the Doc. Pluckr names the files image-01, image-02 in the order of the Doc, and lets you rename each image before you download it.",
     },
     {
       q: "Can I get the images in a smaller format?",
@@ -188,8 +188,8 @@ export const article: Article = {
     },
   ],
   related: [
+    "download-google-docs-images-in-order",
     "extract-images-from-google-slides",
-    "save-google-docs-images-to-google-drive",
     "copy-image-from-google-docs-to-figma-canva",
     "pluckr-vs-google-docs-built-in-downloads",
   ],

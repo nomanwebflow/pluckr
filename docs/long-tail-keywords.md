@@ -10,7 +10,7 @@ The head terms ("download images from google docs", "extract images from google 
 |---|---|---|
 | 2 | `/guides/copy-image-from-google-docs-to-figma-canva` | Written, not deployed |
 | 3 | `/guides/see-image-file-size-in-google-docs` | Written, not deployed |
-| 1 | Image order in the zipped HTML export | **Not written.** The claim could not be tested: it needs a real Google Doc and an HTML export, and the one account that could make them was off limits. Run the test by hand (see below) before writing it. |
+| 1 | `/guides/download-google-docs-images-in-order` | Written, not deployed. Still untested: the guide attributes the out-of-order claim to the CodeProject report, and tells readers to check their own export first. The Python script was tested on a sample export. |
 | 4, 5, 6, 7, 8 | Not started | Still open |
 
 What was verified, and how:

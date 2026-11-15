@@ -126,9 +126,9 @@ export const article: Article = {
     },
   ],
   related: [
+    "download-google-docs-images-in-order",
     "compress-images-in-google-docs",
     "export-google-docs-to-markdown-with-images",
-    "convert-google-docs-images-to-webp",
   ],
 };
 

@@ -25,6 +25,7 @@ Pluckr runs entirely client-side in the browser and Google Apps Script. All imag
 - [How to compress images in Google Docs](https://docpluckr.com/guides/compress-images-in-google-docs): Google Docs has no compression setting. Three ways to shrink the images in a Doc: compress and replace, an add-on, or Pluckr Optimize.
 - [How to copy an image from Google Docs into Figma or Canva](https://docpluckr.com/guides/copy-image-from-google-docs-to-figma-canva): Why Docs images paste as nothing in other apps, and four ways to copy one across: through another app, download, a Chrome extension, or Pluckr.
 - [How to see the file size of images in a Google Doc](https://docpluckr.com/guides/see-image-file-size-in-google-docs): Google Docs does not show file size or pixel size. Three ways to find the heavy images: a web page download, an add-on, or Pluckr.
+- [How to download Google Docs images in document order](https://docpluckr.com/guides/download-google-docs-images-in-order): The web page download numbers images image1, image2 in an order that may not match the Doc. Three ways to get them in order: rename from the HTML file, a short Python script, or Pluckr.
 
 ## Comparisons
 

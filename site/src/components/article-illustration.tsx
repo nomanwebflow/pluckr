@@ -302,6 +302,60 @@ function ImageSizesIllustration() {
   );
 }
 
+function FileListCard({
+  label,
+  files,
+  after,
+}: {
+  label: string;
+  files: readonly string[];
+  after?: boolean;
+}) {
+  return (
+    <div
+      className={`flex w-[42%] max-w-[170px] flex-col gap-2 rounded-xl border bg-[#0d0d0d] p-3 ${after ? "border-[#0062fb]/40" : "border-white/10"}`}
+    >
+      <span
+        className={`font-mono text-[10px] ${after ? "text-[#6ea8fe]" : "text-white/60"}`}
+      >
+        {label}
+      </span>
+      {files.map((name, i) => (
+        <div
+          key={name}
+          className="flex items-center gap-2 rounded-lg border border-white/5 bg-black px-2.5 py-1.5"
+        >
+          <span className="w-3 shrink-0 text-center font-mono text-[9px] text-white/40">
+            {i + 1}
+          </span>
+          <span
+            className={`truncate font-mono text-[10px] ${after ? "text-white" : "text-white/60"}`}
+          >
+            {name}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ImageOrderIllustration() {
+  return (
+    <div className="flex size-full items-center justify-center gap-3 px-5 py-4 sm:gap-5 sm:px-8">
+      <FileListCard
+        label="web page zip"
+        files={["image3.png", "image1.png", "image2.png"]}
+      />
+      <Arrow />
+      <FileListCard
+        label="doc order"
+        files={["image-01.png", "image-02.png", "image-03.png"]}
+        after
+      />
+    </div>
+  );
+}
+
 function ConvertWebpIllustration() {
   return (
     <div className="flex size-full items-center justify-center gap-3 px-5 py-4 sm:gap-5 sm:px-8">
@@ -587,6 +641,8 @@ export function ArticleIllustration({
           <CopyImageIllustration />
         ) : slug === "see-image-file-size-in-google-docs" ? (
           <ImageSizesIllustration />
+        ) : slug === "download-google-docs-images-in-order" ? (
+          <ImageOrderIllustration />
         ) : kind === "compare" ? (
           <CompareIllustration />
         ) : (

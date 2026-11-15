@@ -145,8 +145,8 @@ export const article: Article = {
   ],
   related: [
     "google-docs-to-wordpress-images",
+    "download-google-docs-images-in-order",
     "convert-google-docs-images-to-webp",
-    "download-all-images-from-google-docs",
   ],
 };
 
