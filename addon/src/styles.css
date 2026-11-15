@@ -120,6 +120,8 @@ button:focus-visible, .name-input:focus-visible { outline: 2px solid var(--white
 /* Export section */
 .export { position: relative; display: flex; flex: none; flex-direction: column; gap: 0; padding: 12px; border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); }
 .export > :not(.panel-texture) { position: relative; z-index: 1; }
+/* An open dropdown can rise past the selection bar (z-index 6), so its section has to sit above it. */
+.export:has(.select-button[aria-expanded="true"]) { z-index: 8; }
 .export-toggle { display: flex; align-items: center; justify-content: space-between; width: calc(100% + 24px); padding: 12px; margin: -12px -12px -12px; border-radius: 16px; font-size: 12px; line-height: normal; text-transform: uppercase; }
 .chevron { display: block; flex: none; width: 15px; height: 15px; aspect-ratio: 1 / 1; object-fit: contain; transition: transform 0.15s ease; }
 .chevron.is-closed { transform: rotate(-90deg); }
