@@ -6,7 +6,7 @@ export const article: Article = {
   title: "How to copy a Google Docs image into Figma or Canva",
   description:
     "Pasting an image from Google Docs into Figma, Canva or Confluence often pastes nothing. Learn why it fails and four ways to get the image across.",
-  updated: "2026-11-14",
+  updated: "2026-11-17",
   readingMinutes: 5,
   summary: [
     "When you copy an image in Google Docs, it goes on the clipboard as HTML, not as a plain image. Apps like Figma, Canva and Confluence can paste nothing, or paste text. You can copy the image through another app, download it first, use a browser extension, or use Pluckr.",
@@ -62,7 +62,7 @@ export const article: Article = {
       blocks: [
         {
           type: "p",
-          html: 'Some Chrome extensions add a copy button to Google Docs. <a href="https://chromewebstore.google.com/detail/fplnmnhieghlakiiecjndklcekghhbep" target="_blank" rel="noopener">Google Docs Image Copier</a> says in its listing that it copies the original image to your clipboard when you select an image. <a href="https://chromewebstore.google.com/detail/anlccnonblpahdekogjgfenmedcgkdaj" target="_blank" rel="noopener">Pixlift</a> is a similar extension. An extension works in the browser and not in the Doc, so check what each listing says about permissions before you install it.',
+          html: 'Some Chrome extensions add a copy button to Google Docs. <a href="https://chromewebstore.google.com/detail/fplnmnhieghlakiiecjndklcekghhbep" target="_blank" rel="noopener">Google Docs Image Copier</a> says in its listing that it copies the original image to your clipboard when you select an image. <a href="https://chromewebstore.google.com/detail/fkjiljapmnlcjekapfbcekbheleapijl" target="_blank" rel="noopener">CopyCorrectly for Google Docs</a> says it copies images as standard PNG or JPEG files, and that it asks for clipboard permission the first time. <a href="https://chromewebstore.google.com/detail/anlccnonblpahdekogjgfenmedcgkdaj" target="_blank" rel="noopener">Pixlift</a> is a similar extension. An extension works in the browser and not in the Doc, so check what each listing says about permissions before you install it.',
         },
       ],
     },
