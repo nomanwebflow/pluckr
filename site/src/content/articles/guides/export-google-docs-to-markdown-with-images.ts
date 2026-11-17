@@ -87,7 +87,7 @@ export const article: Article = {
         },
         {
           type: "p",
-          html: "To include structured metadata, tick <strong>Add alt text files (CSV and JSON)</strong>.",
+          html: 'To include structured metadata, tick <strong>Add alt text files (CSV and JSON)</strong>. See <a href="/guides/find-and-export-alt-text-in-google-docs">how to find and export alt text in Google Docs</a> for the columns.',
         },
         {
           type: "callout",

@@ -11,12 +11,17 @@ The head terms ("download images from google docs", "extract images from google 
 | 2 | `/guides/copy-image-from-google-docs-to-figma-canva` | Written, not deployed |
 | 3 | `/guides/see-image-file-size-in-google-docs` | Written, not deployed |
 | 1 | `/guides/download-google-docs-images-in-order` | Written, not deployed. Still untested: the guide attributes the out-of-order claim to the CodeProject report, and tells readers to check their own export first. The Python script was tested on a sample export. |
-| 4, 5, 6, 7, 8 | Not started | Still open |
+| 4 | `/guides/find-and-export-alt-text-in-google-docs` | Written, not deployed. Facts from the add-on source: free list and No alt text filter; Pro editing and CSV/JSON export with 8 columns. |
+| 5, 6, 7, 8 | Not started | Still open |
 
 What was verified, and how:
 - **Copy (#2):** read from the add-on source. The Copy button writes a PNG to the clipboard; other formats are redrawn as PNG at full pixel size; copying counts toward the free 50, once per image. **Not tested in Figma, Canva or Confluence.** The guide says only that a PNG is the format a screenshot uses, and that apps accepting a pasted screenshot can usually take it. Paste into each app once before you promote the page for those names.
 - **File size (#3):** read from the add-on source. Each row shows the real pixel size (measured in the browser) and the byte size, in document order, for free.
 - **Google's HTML clipboard behaviour:** taken from Google's help page, as the search result summarised it. Open the page once and confirm the wording.
+
+### Early results (GSC, Oct 20 to Nov 16, 2026)
+
+Three days after launch, the long-tail pages already show up: `see-image-file-size` 25 impressions at position 12.6 with 1 click, `compress-images` 15 at 4.2 ("google docs compress images" at 11), `copy-image` 8 at 7.1. The head-term guide `download-all` has 57 impressions but sits at 55. The long-tail approach works; keep going down the list.
 
 ## The picks
 

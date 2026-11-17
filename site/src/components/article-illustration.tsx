@@ -356,6 +356,59 @@ function ImageOrderIllustration() {
   );
 }
 
+function AltTextIllustration() {
+  const rows = [
+    { alt: "Alt: chart of page speed", missing: false },
+    { alt: "Add alt text", missing: true },
+    { alt: "Alt: team at the launch", missing: false },
+  ];
+  return (
+    <div className="flex size-full items-center justify-center gap-3 px-5 py-4 sm:gap-5 sm:px-8">
+      {/* Image list with alt text status */}
+      <div className="flex w-[46%] max-w-[190px] flex-col gap-2 rounded-xl border border-white/10 bg-[#0d0d0d] p-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[10px] text-white/60">doc.gdoc</span>
+          <span className="rounded bg-[#0062fb]/20 px-1.5 py-0.5 font-mono text-[9px] text-[#6ea8fe]">
+            No alt 1
+          </span>
+        </div>
+        {rows.map((row) => (
+          <div
+            key={row.alt}
+            className={`flex items-center gap-2 rounded-lg border bg-black px-2.5 py-1.5 ${row.missing ? "border-[#0062fb]/50" : "border-white/5"}`}
+          >
+            <ImageGlyph className="size-3 shrink-0 text-white/60" />
+            <span
+              className={`truncate font-mono text-[10px] ${row.missing ? "text-[#6ea8fe]" : "text-white/70"}`}
+            >
+              {row.alt}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <Arrow />
+
+      {/* CSV export */}
+      <div className="flex w-[38%] max-w-[150px] flex-col gap-1.5 rounded-xl border border-[#0062fb]/40 bg-[#0d0d0d] p-3">
+        <span className="font-mono text-[10px] text-[#6ea8fe]">
+          images-metadata.csv
+        </span>
+        {["filename,alt_description", "image-01,chart of…", "image-02,photo of…", "image-03,team at…"].map(
+          (line, i) => (
+            <span
+              key={line}
+              className={`truncate font-mono text-[9px] ${i === 0 ? "text-white/50" : "text-white/85"}`}
+            >
+              {line}
+            </span>
+          ),
+        )}
+      </div>
+    </div>
+  );
+}
+
 function ConvertWebpIllustration() {
   return (
     <div className="flex size-full items-center justify-center gap-3 px-5 py-4 sm:gap-5 sm:px-8">
@@ -643,6 +696,8 @@ export function ArticleIllustration({
           <ImageSizesIllustration />
         ) : slug === "download-google-docs-images-in-order" ? (
           <ImageOrderIllustration />
+        ) : slug === "find-and-export-alt-text-in-google-docs" ? (
+          <AltTextIllustration />
         ) : kind === "compare" ? (
           <CompareIllustration />
         ) : (

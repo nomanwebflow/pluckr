@@ -156,7 +156,7 @@ export const article: Article = {
   ],
   related: [
     "compress-images-in-google-docs",
-    "convert-google-docs-images-to-webp",
+    "find-and-export-alt-text-in-google-docs",
     "download-all-images-from-google-docs",
   ],
 };

@@ -9,6 +9,7 @@ import { article as compressImages } from "./guides/compress-images-in-google-do
 import { article as copyToFigma } from "./guides/copy-image-from-google-docs-to-figma-canva";
 import { article as seeFileSize } from "./guides/see-image-file-size-in-google-docs";
 import { article as imagesInOrder } from "./guides/download-google-docs-images-in-order";
+import { article as altText } from "./guides/find-and-export-alt-text-in-google-docs";
 import { article as pluckrVsBuiltIn } from "./compare/pluckr-vs-google-docs-built-in-downloads";
 
 // Add a page: create a content file, import it here and add it to the list.
@@ -23,6 +24,7 @@ export const articles: readonly Article[] = [
   copyToFigma,
   seeFileSize,
   imagesInOrder,
+  altText,
   pluckrVsBuiltIn,
 ];
 
