@@ -1,0 +1,202 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pluckr: Product Hunt gallery</title>
+<style>
+@font-face { font-family: "PP Pangaia"; src: url("../social/carousel-drive/fonts/PPPangaia-Medium.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "PP Neue Montreal"; src: url("../social/carousel-drive/fonts/PPNeueMontreal-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "PP Neue Montreal Regular"; src: url("../social/carousel-drive/fonts/PPNeueMontreal-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Roboto Mono"; src: url("../social/carousel-drive/fonts/RobotoMono-Regular-latin.woff2") format("woff2"); font-weight: 400; }
+
+html, body { margin: 0; background: #000; }
+* { box-sizing: border-box; }
+body { display: flex; flex-direction: column; gap: 40px; padding: 40px; }
+
+/* 1270 x 760: Product Hunt gallery size, rendered at 2x. Same tokens as the site. */
+.slide {
+  --blue: #0062fb; --soft: rgba(255,255,255,.66); --dim: rgba(255,255,255,.5);
+  position: relative; width: 1270px; height: 760px; overflow: hidden; color: #fff; flex: none;
+  background: linear-gradient(to bottom, #0d0d0d, #000);
+  font-family: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif; font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+.grain { position: absolute; inset: 0; background: url("../social/carousel-drive/assets/hero-noise.webp") 0 0 / 220px 220px; opacity: .4; }
+
+.brand { position: absolute; left: 64px; top: 52px; display: flex; align-items: center; gap: 12px; font-size: 22px; }
+.brand img { width: 30px; height: 30px; display: block; }
+.site { position: absolute; right: 64px; top: 56px; font-size: 20px; color: var(--dim); }
+
+h2 {
+  margin: 0; font-family: "PP Pangaia", Georgia, serif; font-weight: 500;
+  font-size: 76px; line-height: 1; letter-spacing: -.01em; text-wrap: balance;
+}
+p { margin: 0; }
+.lead { font-family: "PP Neue Montreal Regular", "Helvetica Neue", Arial, sans-serif; font-weight: 400; font-size: 26px; line-height: 1.35; color: var(--soft);  text-wrap: balance; }
+.mono { font-family: "Roboto Mono", ui-monospace, monospace; font-weight: 400; }
+
+/* Real product screenshots, cropped with background-position. The hi-res captures are 2560 x 1600. */
+.shot { position: absolute; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background-repeat: no-repeat; background-color: #fff; }
+
+/* Slide 1: headline centered over the real Doc + sidebar, which bleeds off the bottom edge. */
+.s1 .head { position: absolute; left: 0; right: 0; top: 104px; text-align: center; }
+.s1 h2 { font-size: 72px; }
+.s1 .lead { margin-top: 18px; }
+.s1 .shot { left: 115px; width: 1040px; top: 352px; height: 520px; border-radius: 22px 22px 0 0;
+  background-image: url("../marketplace/screenshots-r2/hires/1-docs-list.png"); background-size: 1040px 650px; background-position: 0 0; }
+
+/* Slide 2: before and after, two cards on one grid. */
+.s2 .head { position: absolute; left: 64px; right: 64px; top: 116px; }
+.cols { position: absolute; left: 64px; right: 64px; top: 326px; display: grid; grid-template-columns: 1fr 64px 1fr; align-items: stretch; }
+.card { display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1px solid rgba(255,255,255,.1); border-radius: 24px; background: #0d0d0d; }
+.card.on { border-color: rgba(0,98,251,.45); }
+.card .label { font-size: 22px; color: var(--soft); }
+.card.on .label { color: #fff; }
+.card .how { font-family: "PP Neue Montreal Regular", "Helvetica Neue", Arial, sans-serif; font-weight: 400; font-size: 18px; color: var(--dim); min-height: 24px; }
+.file { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.06); border-radius: 14px; background: #000; font-size: 21px; color: rgba(255,255,255,.62); }
+.card.on .file { color: #fff; }
+.file svg { width: 22px; height: 22px; flex: none; color: rgba(255,255,255,.5); }
+.cols .arrow { align-self: center; justify-self: center; width: 40px; height: 24px; color: var(--dim); }
+
+/* Slide 3: three real measurements, set as type, next to the real Output settings panel. */
+.s3 .head { position: absolute; left: 64px; width: 760px; top: 128px; }
+.sizes { position: absolute; left: 64px; width: 680px; top: 420px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.size { padding-top: 18px; border-top: 2px solid rgba(255,255,255,.14); border-radius: 1px; }
+.size.on { border-top-color: var(--blue); }
+.size .fmt { font-size: 18px; color: var(--dim); }
+.size.on .fmt { color: #6ea8fe; }
+.size .kb { margin-top: 10px; font-family: "PP Pangaia", Georgia, serif; font-size: 58px; line-height: 1; letter-spacing: .01em; }
+.size .kb span { font-family: "PP Neue Montreal", sans-serif; font-size: 22px; margin-left: 6px; color: var(--soft); letter-spacing: 0; }
+.note { position: absolute; left: 64px; width: 600px; bottom: 56px; font-family: "PP Neue Montreal Regular", sans-serif; font-weight: 400; font-size: 16px; line-height: 1.4; color: var(--dim); text-wrap: balance; }
+.s3 .shot { right: 96px; width: 340px; top: 120px; height: 640px; border-radius: 22px 22px 0 0; border-bottom: 0;
+  background-image: url("../marketplace/screenshots-r2/hires/4-docs-settings.png"); background-size: 1280px 800px; background-position: -878px -66px; background-color: #f8fafd; }
+
+/* Slide 4: real export files. Mono here is genuine file content. */
+.s4 .head { position: absolute; left: 64px; right: 64px; top: 116px; }
+.files { position: absolute; left: 64px; right: 64px; top: 372px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+.code { padding: 26px 28px; border: 1px solid rgba(255,255,255,.1); border-radius: 24px; background: #0d0d0d; }
+.code .name { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--soft); margin-bottom: 18px; }
+.code .name i { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.code pre { margin: 0; font-family: "Roboto Mono", ui-monospace, monospace; font-size: 17px; line-height: 1.65; color: rgba(255,255,255,.88); white-space: pre-wrap; word-break: break-word; }
+.code pre b { font-weight: 400; color: #6ea8fe; }
+.code pre em { font-style: normal; color: var(--dim); }
+.kv { display: grid; grid-template-columns: 170px 1fr; row-gap: 12px; column-gap: 16px; font-family: "Roboto Mono", ui-monospace, monospace; font-size: 17px; line-height: 1.4; }
+.kv dt { color: #6ea8fe; } .kv dd { margin: 0; color: rgba(255,255,255,.88); }
+
+/* Slide 5: the three facts that remove risk, with the real Slides sidebar. */
+.s5 .head { position: absolute; left: 64px; width: 640px; top: 128px; }
+.facts { position: absolute; left: 64px; width: 680px; top: 372px; display: grid; gap: 34px; }
+.fact { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 18px; }
+.fact .big { font-family: "PP Pangaia", Georgia, serif; font-size: 44px; line-height: 1; }
+.fact .txt { font-family: "PP Neue Montreal Regular", sans-serif; font-weight: 400; font-size: 21px; line-height: 1.35; color: var(--soft); }
+.s5 .shot { right: 96px; width: 340px; top: 120px; height: 640px; border-radius: 22px 22px 0 0; border-bottom: 0;
+  background-image: url("../marketplace/screenshots-r2/hires/2-slides.png"); background-size: 1280px 800px; background-position: -862px -66px; background-color: #f8fafd; }
+</style>
+</head>
+<body>
+
+<!-- 1. What it is -->
+<div class="slide s1" id="slide-1">
+  <div class="grain"></div>
+  <div class="brand"><img src="../social/carousel-drive/assets/mark.svg" alt=""><span>Pluckr</span></div>
+  <div class="site">docpluckr.com</div>
+  <div class="head">
+    <h2>Download every image from a Google Doc</h2>
+    <p class="lead">A sidebar in Google Docs and Slides that lists every image, ready to save.</p>
+  </div>
+  <div class="shot"></div>
+</div>
+
+<!-- 2. The problem it fixes -->
+<div class="slide s2" id="slide-2">
+  <div class="grain"></div>
+  <div class="brand"><img src="../social/carousel-drive/assets/mark.svg" alt=""><span>Pluckr</span></div>
+  <div class="site">docpluckr.com</div>
+  <div class="head">
+    <h2>No more image1.png</h2>
+    <p class="lead" style="margin-top:16px">Google Docs has no button to save its images. Pluckr does it in one click.</p>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <div class="label">Google Docs on its own</div>
+      <div class="how">File &gt; Download &gt; Web Page (.html, zipped)</div>
+      <div class="file mono"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><circle cx="5.5" cy="6" r="1" fill="currentColor" stroke="none"/><path d="m2.5 11.5 3.5-3.2 2.5 2.2 2.2-1.8 2.8 2.8"/></svg>image1.png</div>
+      <div class="file mono"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><circle cx="5.5" cy="6" r="1" fill="currentColor" stroke="none"/><path d="m2.5 11.5 3.5-3.2 2.5 2.2 2.2-1.8 2.8 2.8"/></svg>image2.png</div>
+      <div class="file mono"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><circle cx="5.5" cy="6" r="1" fill="currentColor" stroke="none"/><path d="m2.5 11.5 3.5-3.2 2.5 2.2 2.2-1.8 2.8 2.8"/></svg>image3.png</div>
+    </div>
+    <svg class="arrow" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M17 2l5 5-5 5"/></svg>
+    <div class="card on">
+      <div class="label">With Pluckr</div>
+      <div class="how">Renamed from one pattern, converted to WebP</div>
+      <div class="file mono"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><circle cx="5.5" cy="6" r="1" fill="currentColor" stroke="none"/><path d="m2.5 11.5 3.5-3.2 2.5 2.2 2.2-1.8 2.8 2.8"/></svg>spring-launch-01.webp</div>
+      <div class="file mono"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><circle cx="5.5" cy="6" r="1" fill="currentColor" stroke="none"/><path d="m2.5 11.5 3.5-3.2 2.5 2.2 2.2-1.8 2.8 2.8"/></svg>spring-launch-02.webp</div>
+      <div class="file mono"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><circle cx="5.5" cy="6" r="1" fill="currentColor" stroke="none"/><path d="m2.5 11.5 3.5-3.2 2.5 2.2 2.2-1.8 2.8 2.8"/></svg>spring-launch-03.webp</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Conversion -->
+<div class="slide s3" id="slide-3">
+  <div class="grain"></div>
+  <div class="brand"><img src="../social/carousel-drive/assets/mark.svg" alt=""><span>Pluckr</span></div>
+  <div class="head">
+    <h2>Same image, a tenth of the size</h2>
+    <p class="lead" style="margin-top:18px">Convert to WebP, AVIF, JPEG or PNG, then set quality, crop and width.</p>
+  </div>
+  <div class="sizes">
+    <div class="size"><div class="fmt">PNG</div><div class="kb">796<span>KB</span></div></div>
+    <div class="size"><div class="fmt">JPEG</div><div class="kb">104<span>KB</span></div></div>
+    <div class="size on"><div class="fmt">WebP</div><div class="kb">83<span>KB</span></div></div>
+  </div>
+  <p class="note">One sample photo, 1000 × 562 px, quality 80. Results depend on the image and the settings.</p>
+  <div class="shot"></div>
+</div>
+
+<!-- 4. Alt text and Markdown -->
+<div class="slide s4" id="slide-4">
+  <div class="grain"></div>
+  <div class="brand"><img src="../social/carousel-drive/assets/mark.svg" alt=""><span>Pluckr</span></div>
+  <div class="site">docpluckr.com</div>
+  <div class="head">
+    <h2>Alt text and Markdown, ready to publish</h2>
+    <p class="lead" style="margin-top:16px">Find images with no alt text. Export a Doc as Markdown with an images folder.</p>
+  </div>
+  <div class="files">
+    <div class="code">
+      <div class="name"><i></i>content.md</div>
+<pre><b># 5 Ways to Speed Up Your Site With Better Images</b>
+
+Images are usually the heaviest part of a page.
+
+<em>![Analytics dashboard on a laptop](./images/5-ways-to-speed-up-01.webp)</em></pre>
+    </div>
+    <div class="code">
+      <div class="name"><i></i>images-metadata.csv, one row</div>
+      <dl class="kv">
+        <dt>filename</dt><dd>5-ways-to-speed-up-01.webp</dd>
+        <dt>original_name</dt><dd>image-01.jpg</dd>
+        <dt>alt_description</dt><dd>Analytics dashboard on a laptop</dd>
+        <dt>width, height</dt><dd>2046, 1364</dd>
+        <dt>format</dt><dd>webp</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Slides, price, privacy -->
+<div class="slide s5" id="slide-5">
+  <div class="grain"></div>
+  <div class="brand"><img src="../social/carousel-drive/assets/mark.svg" alt=""><span>Pluckr</span></div>
+  <div class="head">
+    <h2>Docs and Slides. Paid once.</h2>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="big">50</div><div class="txt">images free per Google account, to try it on real files.</div></div>
+    <div class="fact"><div class="big">$12</div><div class="txt">once for no limit and every feature. No subscription.</div></div>
+    <div class="fact"><div class="big">0</div><div class="txt">images sent to our servers. Conversion runs in your browser.</div></div>
+  </div>
+  <div class="shot"></div>
+</div>
+
+</body>
+</html>
