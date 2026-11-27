@@ -409,6 +409,47 @@ function AltTextIllustration() {
   );
 }
 
+function FloatingImageIllustration() {
+  return (
+    <div className="flex size-full items-center justify-center gap-3 px-5 py-4 sm:gap-5 sm:px-8">
+      {/* Floating image: skipped */}
+      <div className="flex w-[42%] max-w-[170px] flex-col gap-2 rounded-xl border border-white/10 bg-[#0d0d0d] p-3">
+        <span className="font-mono text-[10px] text-white/60">Wrap text</span>
+        <div className="flex items-start gap-2">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-dashed border-white/25 text-white/40">
+            <ImageGlyph className="size-3.5" />
+          </div>
+          <div className="flex flex-1 flex-col gap-1 pt-0.5">
+            {["w-full", "w-4/5", "w-full", "w-3/5"].map((w, i) => (
+              <span key={i} className={`block h-1 rounded-full bg-white/15 ${w}`} />
+            ))}
+          </div>
+        </div>
+        <span className="rounded border border-white/10 px-2 py-1 text-center font-mono text-[9px] text-white/45">
+          Not listed
+        </span>
+      </div>
+
+      <Arrow />
+
+      {/* In line image: listed */}
+      <div className="flex w-[42%] max-w-[170px] flex-col gap-2 rounded-xl border border-[#0062fb]/40 bg-[#0d0d0d] p-3">
+        <span className="font-mono text-[10px] text-[#6ea8fe]">In line</span>
+        <div className="flex flex-col gap-1">
+          <span className="block h-1 w-full rounded-full bg-white/15" />
+          <div className="flex h-9 items-center justify-center rounded-md border border-white/10 bg-black text-white/70">
+            <ImageGlyph className="size-3.5" />
+          </div>
+          <span className="block h-1 w-4/5 rounded-full bg-white/15" />
+        </div>
+        <span className="flex items-center justify-center gap-1.5 rounded border border-[#0062fb]/30 bg-[#0062fb]/10 px-2 py-1 font-mono text-[9px] text-[#6ea8fe]">
+          <TickGlyph /> image-01
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function ConvertWebpIllustration() {
   return (
     <div className="flex size-full items-center justify-center gap-3 px-5 py-4 sm:gap-5 sm:px-8">
@@ -698,6 +739,8 @@ export function ArticleIllustration({
           <ImageOrderIllustration />
         ) : slug === "find-and-export-alt-text-in-google-docs" ? (
           <AltTextIllustration />
+        ) : slug === "google-docs-floating-images-not-downloading" ? (
+          <FloatingImageIllustration />
         ) : kind === "compare" ? (
           <CompareIllustration />
         ) : (

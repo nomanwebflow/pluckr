@@ -4,7 +4,9 @@ Checked Nov 14, 2026 with live SERP searches and Search Console. **No search vol
 
 The head terms ("download images from google docs", "extract images from google docs") are taken by howtogeek, nira, zapier, Labnol and about ten Chrome extensions. Skip them. We already sit at position 50 or lower for those, and that is where they will stay for months.
 
-## Status (Nov 14, 2026)
+## Status (Nov 27, 2026)
+
+Pages 1 to 4 are deployed.
 
 | # | Page | State |
 |---|---|---|
@@ -12,7 +14,9 @@ The head terms ("download images from google docs", "extract images from google 
 | 3 | `/guides/see-image-file-size-in-google-docs` | Written, not deployed |
 | 1 | `/guides/download-google-docs-images-in-order` | Written, not deployed. Still untested: the guide attributes the out-of-order claim to the CodeProject report, and tells readers to check their own export first. The Python script was tested on a sample export. |
 | 4 | `/guides/find-and-export-alt-text-in-google-docs` | Written, not deployed. Facts from the add-on source: free list and No alt text filter; Pro editing and CSV/JSON export with 8 columns. |
-| 5, 6, 7, 8 | Not started | Still open |
+| 5 | `/guides/google-docs-floating-images-not-downloading` | Written Nov 27, not deployed. Facts from Code.gs: `getBody().getImages()` returns in-line images only, so floating, header, footer, footnote images and drawings are skipped. The In line fix follows from that; still worth one real test. |
+| 6 | Dropped | The Markdown guide already covers base64 images. A second page would compete with it. |
+| 7, 8 | Not started | Still open |
 
 What was verified, and how:
 - **Copy (#2):** read from the add-on source. The Copy button writes a PNG to the clipboard; other formats are redrawn as PNG at full pixel size; copying counts toward the free 50, once per image. **Not tested in Figma, Canva or Confluence.** The guide says only that a PNG is the format a screenshot uses, and that apps accepting a pasted screenshot can usually take it. Paste into each app once before you promote the page for those names.

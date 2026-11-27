@@ -158,6 +158,6 @@ export const article: Article = {
   related: [
     "download-all-images-from-google-docs",
     "google-docs-to-wordpress-images",
-    "extract-images-from-google-slides",
+    "google-docs-floating-images-not-downloading",
   ],
 };

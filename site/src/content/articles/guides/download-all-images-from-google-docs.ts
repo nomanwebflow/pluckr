@@ -111,7 +111,7 @@ export const article: Article = {
         },
         {
           type: "p",
-          html: 'You can read how Pluckr handles <a href="/guides/convert-google-docs-images-to-webp">converting images to WebP or AVIF</a> or <a href="/guides/export-google-docs-to-markdown-with-images">exporting a Doc to Markdown with images</a>. To paste one image into another app, see <a href="/guides/copy-image-from-google-docs-to-figma-canva">how to copy an image from Google Docs into Figma or Canva</a>.',
+          html: 'You can read how Pluckr handles <a href="/guides/convert-google-docs-images-to-webp">converting images to WebP or AVIF</a> or <a href="/guides/export-google-docs-to-markdown-with-images">exporting a Doc to Markdown with images</a>. To paste one image into another app, see <a href="/guides/copy-image-from-google-docs-to-figma-canva">how to copy an image from Google Docs into Figma or Canva</a>. If an image is missing from the list, it is probably a floating image: see <a href="/guides/google-docs-floating-images-not-downloading">why floating images won\'t extract from Google Docs</a>.',
         },
         {
           type: "image",
@@ -184,13 +184,13 @@ export const article: Article = {
     },
     {
       q: "Are floating images included?",
-      a: "Not in Pluckr yet. It reads inline images. Images set to float in front of or behind text are not listed.",
+      a: "Not in Pluckr yet. It reads inline images. Images set to float in front of or behind text are not listed. Set them to In line first, then extract again.",
     },
   ],
   related: [
     "download-google-docs-images-in-order",
     "extract-images-from-google-slides",
     "copy-image-from-google-docs-to-figma-canva",
-    "pluckr-vs-google-docs-built-in-downloads",
+    "google-docs-floating-images-not-downloading",
   ],
 };
